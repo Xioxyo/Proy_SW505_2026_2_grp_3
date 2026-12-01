@@ -10,7 +10,7 @@ from src.domain.entidades import EMPRESA, RESPONSABLE, ErrorNegocio, UsuarioAute
 from src.infrastructure.api.seguridad import Seguridad, protegerContrasena
 from src.infrastructure.documentos.documentos import AlmacenDocumentos
 
-
+# ejecutara 11 veces las acciones referentes a esLicenciaCompatible, prueba parametrizada
 @pytest.mark.parametrize(("licencia", "vehiculo", "carga", "esperado"), [
     ("A-IIb", "N2", "Carga_General", True),
     ("A-IIb", "N3", "Carga_General", False),
@@ -27,14 +27,22 @@ from src.infrastructure.documentos.documentos import AlmacenDocumentos
 def testCompatibilidad(licencia, vehiculo, carga, esperado):
     assert esLicenciaCompatible(licencia, vehiculo, carga) is esperado
 
-
+# Caso limite, el dia exacto del vencimiento el documento es aceptado
+#el dia siguiente del vencimiento el documento es rechazado 
 def testDocumentosVehicularesVencenTrasUltimoDia():
     hoy = ahora().date()
-    vehiculo = SimpleNamespace(estadoRegistro="Registrado", categoriaVehicular="N2",
-                               fechaVencimientoSoat=hoy, fechaVencimientoCitv=hoy, fechaVencimientoCitvComp=None)
+    # Se creo un vehiculo de prueba "SimpleNamespace"
+    vehiculo = SimpleNamespace(
+        estadoRegistro="Registrado",
+        categoriaVehicular="N2",
+        fechaVencimientoSoat=hoy, 
+        fechaVencimientoCitv=hoy, 
+        fechaVencimientoCitvComp=None)
+    #Para el caso de cargas generales
     validarFlota(vehiculo, None, "Carga_General", hoy)
     with pytest.raises(ErrorNegocio, match="vencida"):
         validarFlota(vehiculo, None, "Carga_General", hoy + timedelta(days=1))
+        #caso de matpel
     with pytest.raises(ErrorNegocio, match="complementario"):
         validarFlota(vehiculo, None, "MatPel_Peligrosos", hoy)
 
