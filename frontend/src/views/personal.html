@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Portal del personal | Transporte terrestre</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+  <script src="/js/app.js" defer></script>
+</head>
+<body data-portal="personal">
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+  <header class="barra">
+    <a class="marca" href="/personal"><span class="emblema" aria-hidden="true">T</span><span>Transporte terrestre<small>Autorizaciones de mercancías</small></span></a>
+    <a class="enlacePortal" href="/empresa">Portal de empresas</a>
+  </header>
+  <main id="contenido" tabindex="-1">
+    <section id="acceso" class="acceso" aria-labelledby="tituloAcceso">
+      <div class="introduccion">
+        <p class="contexto">MTC y SUTRAN</p>
+        <h1 id="tituloAcceso">Portal del personal</h1>
+        <p>Revise expedientes, formalice resoluciones y atienda actas de fiscalización.</p>
+      </div>
+      <div class="panel ingreso">
+        <h2>Iniciar sesión</h2>
+        <form id="inicioSesion">
+          <label>Correo electrónico<input name="correoElectronico" type="email" autocomplete="username" required maxlength="100"></label>
+          <label>Contraseña<input name="contrasena" type="password" autocomplete="current-password" required></label>
+          <button type="submit">Ingresar</button>
+        </form>
+      </div>
+    </section>
+    <section id="espacioTrabajo" class="espacio" hidden>
+      <aside class="lateral">
+        <p class="contexto" id="rolSesion"></p>
+        <nav id="navegacion" aria-label="Secciones del portal"></nav>
+        <button type="button" class="secundario" id="cerrarSesion">Cerrar sesión</button>
+      </aside>
+      <div class="vista">
+        <h1 id="tituloVista" tabindex="-1"></h1>
+        <div id="seccionVista"></div>
+      </div>
+    </section>
+    <p id="mensaje" class="mensaje" role="status" aria-live="polite" hidden></p>
+  </main>
+  <footer>Sistema de gestión de autorizaciones de transporte terrestre</footer>
+</body>
+</html>

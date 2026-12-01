@@ -1,0 +1,6 @@
+
+.local-deps/
+
+__pycache__/
+*.py[cod]
+.env

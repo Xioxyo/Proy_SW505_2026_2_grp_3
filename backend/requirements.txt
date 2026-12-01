@@ -1,0 +1,10 @@
+fastapi==0.139.2
+uvicorn==0.51.0
+mysql-connector-python==8.0.33
+bcrypt==5.0.0
+PyJWT==2.13.0
+python-multipart==0.0.32
+python-dotenv==1.2.2
+tzdata==2025.2
+pytest==9.2.0
+httpx==0.28.1
