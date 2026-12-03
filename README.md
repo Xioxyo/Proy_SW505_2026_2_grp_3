@@ -185,4 +185,6 @@ backend/
 └── .coverage
 ```
 
+LINK TRELLO: https://trello.com/b/qu8KjgKS/proyecto-sw505
+
 **Nota:** Los reportes se generan localmente y pueden visualizarse desde cualquier navegador web sin necesidad de iniciar el servidor del proyecto. Los comandos indicados corresponden a Windows PowerShell con Python 3.15.
