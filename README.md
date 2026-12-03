@@ -118,3 +118,112 @@ Ejecute la suite desde `backend`.
 ```
 
 La integración se ejecuta con un servidor MySQL real y una cuenta de pruebas con permiso de crear y eliminar bases temporales. La prueba crea y elimina su propia base. Configure `SW505_TEST_MYSQL_HOST`, `SW505_TEST_MYSQL_PORT`, `SW505_TEST_MYSQL_USER` y `SW505_TEST_MYSQL_PASSWORD` según corresponda, y repita el comando. La prueba de integración se omite si no se indica `SW505_TEST_MYSQL_USER`.
+
+# SW505 – Instalación y ejecución
+
+**Requisitos:** Python 3.11 y MySQL Server 8.0.
+
+## 1. Configurar MySQL
+
+Abrir MySQL:
+
+```powershell
+mysql -u root -p
+```
+
+Crear la base de datos y cargar los scripts:
+
+```sql
+CREATE DATABASE IF NOT EXISTS bd_mtc;
+USE bd_mtc;
+
+SOURCE C:/RUTA_DEL_PROYECTO/database/01_esquema.sql;
+SOURCE C:/RUTA_DEL_PROYECTO/database/02_datos_prueba.sql;
+```
+
+Reemplazar `C:/RUTA_DEL_PROYECTO` por la ruta real.
+
+## 2. Instalar dependencias
+
+Desde la raíz del proyecto, ejecutar en PowerShell:
+
+```powershell
+cd backend
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+## 3. Configurar `.env`
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Editar `backend/.env`:
+
+```dotenv
+MYSQL_HOST=127.0.0.1
+MYSQL_PORT=3306
+MYSQL_USER=root
+MYSQL_PASSWORD=TU_CONTRASEÑA
+MYSQL_DATABASE=bd_mtc
+CLAVE_JWT=TU_CLAVE_SECRETA
+```
+
+Generar una clave JWT:
+
+```powershell
+.\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+Copiar el resultado en `CLAVE_JWT`.
+
+## 4. Ejecutar el sistema
+
+Desde `backend`:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn src.main:app --reload
+```
+
+**Abrir en el navegador:**
+
+- Empresas: http://127.0.0.1:8000/empresa
+- Personal MTC: http://127.0.0.1:8000/personal
+- API: http://127.0.0.1:8000/docs
+
+## 5. Usuarios de prueba
+
+**Contraseña:** `PruebaSW505!2026`
+
+| Rol | Correo |
+|---|---|
+| Empresa | empresa@ejemplo.test |
+| Evaluador | evaluador@ejemplo.test |
+| Responsable | responsable@ejemplo.test |
+| SUTRAN | sutran@ejemplo.test |
+
+## 6. Ejecutar pruebas
+
+Desde `backend`:
+
+**Unitarias:**
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests/unit -v
+```
+
+**Integración:** configurar primero las credenciales MySQL de pruebas:
+
+```powershell
+$env:SW505_TEST_MYSQL_HOST="127.0.0.1"
+$env:SW505_TEST_MYSQL_PORT="3306"
+$env:SW505_TEST_MYSQL_USER="root"
+$env:SW505_TEST_MYSQL_PASSWORD="TU_CONTRASEÑA"
+
+.\.venv\Scripts\python.exe -m pytest tests/integration -v
+```
+
+**Detener servidor:** `Ctrl + C`
+
+> El archivo `.env` es privado y no debe subirse a GitHub. MySQL debe estar iniciado antes de ejecutar el sistema.
