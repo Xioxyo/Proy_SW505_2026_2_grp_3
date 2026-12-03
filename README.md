@@ -101,14 +101,6 @@ La API recibe JSON en las operaciones sin archivos. Las operaciones con archivos
 
 Las firmas públicas viven en los servicios `Seguridad`, `Empresas`, `Flota`, `Expedientes`, `Autorizaciones` y `Fiscalizacion`. La función `esLicenciaCompatible` se puede importar directamente de `src.application.flota`. Los servicios reciben los repositorios y adaptadores por inyección. Las rutas obtienen `usuarioAutenticado` a partir del token y verifican actividad, rol y titularidad.
 
-### Decisiones de integración
-
-- Se mantienen las diez tablas y sus columnas originales. Se agregaron columnas en esas mismas tablas para credenciales y modalidad de empresa, metadatos de adjuntos, `fecha_conclusion_evaluacion`, cambios solicitados, historial de subsanaciones, flota habilitada, categoría y vigencia base MatPel, y trazabilidad de las decisiones sobre actas. La resolución se vincula con un expediente o con un acta. Para este segundo origen, `RESOLUCION.id_solicitud` admite nulos.
-- El alcance implementado es transporte de mercancías, con las categorías N y O del modelo físico. La regla MatPel exige una licencia base compatible y vigente junto con la autorización especial vigente. [Clasificación de licencias del MTC](https://portal.mtc.gob.pe/transportes/terrestre/licencias/info_general_clasificacion_licencias.html) · [Autorización especial del MTC](https://portal.mtc.gob.pe/transportes/terrestre/licencias/info_requisitos_categoria4.html)
-- La fecha final cuenta como día de vigencia. El proceso actualiza las autorizaciones al iniciar y cada hora, por defecto, con el reloj de Lima. Las alertas de SOAT/CAT, CITV y licencias se calculan al consultar la flota y conservan el estado administrativo del registro. Se puede ejecutar el proceso manualmente con `& $python -m src.main actualizar-vigencias AAAA-MM-DD`.
-- Las resoluciones se registran con el PDF aportado por el responsable y un código de verificación interno. Los archivos se guardan fuera de MySQL, con descarga autorizada y comprobación de integridad SHA-256. La auditoría emite eventos al registro del servidor. Para cumplir la retención de cinco años, el despliegue debe respaldar MySQL, el directorio privado de documentos y los registros de auditoría.
-- Para habilitar notificaciones por correo de observaciones, subsanaciones evaluadas y resoluciones, configure `SMTP_HOST`, `SMTP_FROM` y, si el servidor los exige, `SMTP_USER` y `SMTP_PASSWORD`. Con la configuración de demostración se registran los eventos localmente.
-
 ## Pruebas
 
 Ejecute la suite desde `backend`.
