@@ -30,19 +30,40 @@ def testCompatibilidad(licencia, vehiculo, carga, esperado):
 # Caso limite, el dia exacto del vencimiento el documento es aceptado
 #el dia siguiente del vencimiento el documento es rechazado 
 def testDocumentosVehicularesVencenTrasUltimoDia():
+    #fija una fecha de referencia 
     hoy = ahora().date()
-    # Se creo un vehiculo de prueba "SimpleNamespace"
+    # Se creo un vehiculo de prueba "SimpleNamespace" con los atributos que la funcion
+    # que necesita leer
     vehiculo = SimpleNamespace(
         estadoRegistro="Registrado",
         categoriaVehicular="N2",
         fechaVencimientoSoat=hoy, 
         fechaVencimientoCitv=hoy, 
         fechaVencimientoCitvComp=None)
+    
     #Para el caso de cargas generales
+
+    # El SOAT y el CITV siguen vigentes el día de su vencimiento.
     validarFlota(vehiculo, None, "Carga_General", hoy)
+
+    # Al día siguiente, la documentación ya está vencida.
     with pytest.raises(ErrorNegocio, match="vencida"):
         validarFlota(vehiculo, None, "Carga_General", hoy + timedelta(days=1))
-        #caso de matpel
+    
+
+def testMatPelRechazaVehiculoSinCitvComplementario():
+    hoy = ahora().date()
+    fechaVigente = hoy + timedelta(days=30)
+
+    vehiculo = SimpleNamespace(
+        estadoRegistro="Registrado",
+        categoriaVehicular="N2",
+        fechaVencimientoSoat=fechaVigente,
+        fechaVencimientoCitv=fechaVigente,
+        fechaVencimientoCitvComp=None,
+    )
+
+    # Para MatPel, la ausencia del CITV complementario debe generar un error.
     with pytest.raises(ErrorNegocio, match="complementario"):
         validarFlota(vehiculo, None, "MatPel_Peligrosos", hoy)
 

@@ -1,9 +1,14 @@
+# para los endpoints
 fastapi==0.139.2
 uvicorn==0.51.0
+#para conectarse al MySQL
 mysql-connector-python==8.0.33
+#Hashing de claves y generacion de tokens
 bcrypt==5.0.0
 PyJWT==2.13.0
+#permite a FastApi recibir formularios con archivos PDF 
 python-multipart==0.0.32
+#carga variables de entorno y maneja las zonas horarias
 python-dotenv==1.2.2
 tzdata==2025.2
 pytest==9.2.0
