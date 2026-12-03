@@ -109,3 +109,80 @@ Ejecute la suite desde `backend`.
 ```
 
 La integración se ejecuta con un servidor MySQL real y una cuenta de pruebas con permiso de crear y eliminar bases temporales. La prueba crea y elimina su propia base. Configure `SW505_TEST_MYSQL_HOST`, `SW505_TEST_MYSQL_PORT`, `SW505_TEST_MYSQL_USER` y `SW505_TEST_MYSQL_PASSWORD` según corresponda, y repita el comando. La prueba de integración se omite si no se indica `SW505_TEST_MYSQL_USER`.
+
+## Ejecución de pruebas unitarias y generación de reportes
+
+### 1. Instalación de dependencias
+
+Instalar las bibliotecas necesarias para ejecutar las pruebas unitarias y generar los reportes de ejecución y cobertura.
+
+```powershell
+py -3.15 -m pip install pytest pytest-html pytest-cov
+```
+
+### 2. Ubicación en el directorio del backend
+
+Desde la raíz del proyecto, ingresar a la carpeta `backend`:
+
+```powershell
+cd backend
+```
+
+### 3. Ejecución de las pruebas unitarias
+
+Ejecutar todas las pruebas unitarias mediante el siguiente comando:
+
+```powershell
+py -3.15 -m pytest tests/unit/ -v
+```
+
+### 4. Generación de reportes de ejecución y cobertura
+
+Para ejecutar las pruebas unitarias y generar ambos reportes en formato HTML, utilizar el siguiente comando:
+
+```powershell
+py -3.15 -m pytest tests/unit/ -v --html=reporte_completo.html --self-contained-html --cov=src --cov-report=html --cov-report=term-missing
+```
+
+Se generarán automáticamente los siguientes archivos:
+
+- `reporte_completo.html`: reporte de ejecución de las pruebas unitarias.
+- `htmlcov/index.html`: reporte de cobertura del código fuente.
+
+### 5. Visualización de los reportes
+
+**Reporte de ejecución**
+
+Ejecutar el siguiente comando para abrir el reporte en el navegador predeterminado:
+
+```powershell
+start reporte_completo.html
+```
+
+El reporte permite visualizar las pruebas aprobadas, fallidas, los tiempos de ejecución y los detalles de los errores.
+
+**Reporte de cobertura**
+
+Ejecutar el siguiente comando:
+
+```powershell
+start htmlcov/index.html
+```
+
+El reporte permite visualizar el porcentaje de cobertura por archivo, identificar las líneas de código ejecutadas (verde) y las líneas que no fueron cubiertas (rojo).
+
+### 6. Estructura de los reportes generados
+
+```text
+backend/
+├── src/
+├── tests/
+│   └── unit/
+│       └── test_reglas.py
+├── htmlcov/
+│   └── index.html
+├── reporte_completo.html
+└── .coverage
+```
+
+**Nota:** Los reportes se generan localmente y pueden visualizarse desde cualquier navegador web sin necesidad de iniciar el servidor del proyecto. Los comandos indicados corresponden a Windows PowerShell con Python 3.15.
