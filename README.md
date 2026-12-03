@@ -90,16 +90,15 @@ El segundo comando provisiona un empleado y solicita la contraseña de forma int
 
 La API recibe JSON en las operaciones sin archivos. Las operaciones con archivos usan `multipart/form-data`, con un campo `datos` que contiene el objeto JSON y campos separados para los archivos. En una solicitud, el sustento se envía como `sustento`. Para MatPel se exigen además `planContingencia` y `registroHidrocarburos`. Una subsanación usa `archivoCorrectivo` y una resolución usa `archivoPdf`. La flota admite varias partes bajo `documentos`. Cada archivo tiene un límite de 10 MiB.
 
-## Componentes integrados
+## Integrantes y roles
 
-| Parte | Archivos, relativos a la raíz |
-| --- | --- |
-| Diana | `frontend/src/views/empresa.html`, `frontend/src/js/app.js`, `frontend/public/css/estilos.css`, `backend/requirements.txt`, `backend/src/application/empresas.py`, `backend/src/application/flota.py`, `backend/src/infrastructure/api/seguridad.py`, `backend/src/infrastructure/api/rutas_empresa.py`, `backend/src/infrastructure/persistence/padrones_dao.py` |
-| Astrid | `frontend/src/views/personal.html`, `backend/src/domain/repositorios.py`, `backend/src/application/expedientes.py`, `backend/src/infrastructure/api/rutas_personal.py`, `backend/src/infrastructure/persistence/expedientes_dao.py`, `backend/src/infrastructure/documentos/documentos.py`, `backend/src/infrastructure/integracion/notificaciones.py`, `backend/tests/unit/test_reglas.py` |
-| Iván | `backend/.env.example`, `backend/src/main.py`, `backend/src/application/autorizaciones.py`, `backend/src/application/fiscalizacion.py`, `backend/src/infrastructure/database/conexion.py`, `backend/src/infrastructure/persistence/autorizaciones_dao.py`, `backend/src/infrastructure/observabilidad/auditoria.py`, `database/01_esquema.sql`, `database/02_datos_prueba.sql`, `backend/tests/integration/test_flujo.py` |
-| Compartido | `backend/src/domain/entidades.py` y `README.md` |
+| Integrante | Rol | Responsabilidades |
+|---|---|---|
+| Diana | Desarrollo Frontend y Seguridad | Interfaces web, autenticación JWT, gestión de empresas, vehículos y conductores, y conexión con la API. |
+| Astrid | Desarrollo Backend y Pruebas Unitarias | Gestión de solicitudes, evaluación de expedientes, subsanaciones, almacenamiento documental, notificaciones y pruebas unitarias. |
+| Iván | Integración Backend y Base de Datos | Configuración de FastAPI y MySQL, gestión de autorizaciones, resoluciones y fiscalización, auditoría y pruebas de integración. |
 
-Las firmas públicas viven en los servicios `Seguridad`, `Empresas`, `Flota`, `Expedientes`, `Autorizaciones` y `Fiscalizacion`. La función `esLicenciaCompatible` se puede importar directamente de `src.application.flota`. Los servicios reciben los repositorios y adaptadores por inyección. Las rutas obtienen `usuarioAutenticado` a partir del token y verifican actividad, rol y titularidad.
+*Trabajo compartido:* Integración de módulos, entidades del dominio y documentación del proyecto bajo Clean Architecture.
 
 ## Pruebas
 
