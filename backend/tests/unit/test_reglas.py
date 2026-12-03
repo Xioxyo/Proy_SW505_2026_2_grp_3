@@ -1,14 +1,16 @@
-from datetime import timedelta
+from datetime import date,timedelta
+from decimal import Decimal
 from types import SimpleNamespace
 
 import pytest
 
-from src.application.empresas import fecha, numero
-from src.application.expedientes import Expedientes
+from src.application.empresas import fecha, numero, texto
+from src.application.expedientes import Expedientes, validarVigente
+from src.application.autorizaciones import datosResolucionValidados
+from src.application.fiscalizacion import Fiscalizacion
 from src.application.flota import LICENCIA_MATPEL, esLicenciaCompatible, validarFlota
-from src.domain.entidades import EMPRESA, RESPONSABLE, ErrorNegocio, UsuarioAutenticado, ahora
-from src.infrastructure.api.seguridad import Seguridad, protegerContrasena
-from src.infrastructure.documentos.documentos import AlmacenDocumentos
+from src.domain.entidades import EMPRESA, RESPONSABLE,SUTRAN, ErrorNegocio, UsuarioAutenticado
+from src.infrastructure.api.seguridad import protegerContrasena
 # MÓDULO: FLOTA (VEHÍCULOS Y CONDUCTORES)
 
 # ejecutara 11 veces las acciones referentes a esLicenciaCompatible, prueba parametrizada
